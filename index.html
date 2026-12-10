@@ -127,7 +127,51 @@
     opacity: 1;
     transform: translateY(0);
   }
+} 
+/* Love letter envelope animation */
+.letter {
+  position: relative;
+  overflow: hidden;
+  perspective: 900px;
 }
+
+.letter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background: linear-gradient(135deg, #f6cbdc, #e9a9c3);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: envelopeOpen 1.2s ease forwards;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.letter p {
+  opacity: 0;
+  animation: letterText 1s ease forwards;
+  animation-delay: .8s;
+}
+
+@keyframes envelopeOpen {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotateX(180deg);
+  }
+}
+
+@keyframes letterText {
+  to {
+    opacity: 1;
+  }
+}
+    
     
     @media (max-width: 650px) {
       .gallery { grid-template-columns: repeat(2, 1fr); }
