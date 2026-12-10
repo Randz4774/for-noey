@@ -230,6 +230,82 @@
         musicBtn.textContent = '♫ Play music';
       }
     });
+// Slideshow navigation
+const slides = Array.from(surprise.children)
+  .filter(el => el.tagName === 'SECTION');
+
+let currentSlide = 0;
+
+const nav = document.createElement('div');
+nav.innerHTML = `
+  <button id="prevSlide">← Back</button>
+  <span id="slideCount"></span>
+  <button id="nextSlide">Next →</button>
+`;
+
+nav.style.cssText = `
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,.92);
+  border: 1px solid #e8b4c8;
+  border-radius: 30px;
+  color: #743d59;
+  font: 13px Arial;
+`;
+
+document.body.appendChild(nav);
+
+const style = document.createElement('style');
+style.textContent = `
+  #prevSlide, #nextSlide {
+    border: 0;
+    background: #f4d6e3;
+    color: #743d59;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-weight: bold;
+  }
+  [hidden] { display: none !important; }
+`;
+document.head.appendChild(style);
+
+function showSlide(index) {
+  currentSlide = index;
+  slides.forEach((slide, i) => {
+    slide.hidden = i !== currentSlide;
+  });
+  document.getElementById('slideCount').textContent =
+    `${currentSlide + 1} / ${slides.length}`;
+}
+
+document.getElementById('prevSlide').onclick = () => {
+  if (currentSlide > 0) showSlide(currentSlide - 1);
+};
+
+document.getElementById('nextSlide').onclick = () => {
+  if (currentSlide < slides.length - 1) {
+    showSlide(currentSlide + 1);
+  }
+};
+nav.style.display = 'none';
+
+openBtn.addEventListener('click', () => {
+  nav.style.display = 'flex';
+  showSlide(0);
+});
+
+showSlide(0);
+
+
+
+  
   </script>
 </body>
 </html>
