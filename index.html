@@ -112,7 +112,23 @@
 
 .section-title {
   animation: fadeUp 1s ease both;
+} 
+/* Smooth slideshow transition */
+#surprise > section:not([hidden]) {
+  animation: slideFade .7s ease both;
 }
+
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+    
     @media (max-width: 650px) {
       .gallery { grid-template-columns: repeat(2, 1fr); }
       .gallery .photo:last-child { grid-column: 1 / -1; width: 55%; justify-self: center; }
