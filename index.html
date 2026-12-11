@@ -141,7 +141,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 90px;
+  height: 150px;
   background: linear-gradient(135deg, #f6cbdc, #e9a9c3);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top;
@@ -152,19 +152,7 @@
 }
 
 /* Envelope front */
-.letter::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 90px;
-  background: linear-gradient(135deg, #f9dce8, #efb6cd);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  opacity: .45;
-  z-index: 1;
-  pointer-events: none;
-}
+
     
 .letter p {
   opacity: 0;
@@ -177,7 +165,7 @@
     transform: rotateX(0deg);
   }
   to {
-    transform: rotateX(180deg);
+    transform: rotateX(-180deg);
   }
 }
 
