@@ -136,13 +136,15 @@ isolation: isolate;
 @keyframes slideFade {
   from {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(30px) scale(.98);
+    filter: blur(4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
-} 
+}
 /* Love letter envelope animation */
 .letter {
   position: relative;
