@@ -89,7 +89,19 @@ isolation: isolate;
   padding: 90px 20px 110px;
   animation: fadeUp 1.2s ease both;
     }
-    .closing .big-heart { font-size: 42px; color: var(--rose); margin: 20px 0; }
+    .closing .big-heart {
+  display: inline-block;
+  animation: heartPulse 2s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
     footer { text-align: center; padding: 24px; color: #a18492; font: 10px Arial,sans-serif; letter-spacing: .15em; }
     .music {
       position: fixed; right: 18px; bottom: 18px; z-index: 10; border: 1px solid #e4bfd0;
