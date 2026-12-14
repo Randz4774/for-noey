@@ -215,10 +215,33 @@ isolation: isolate;
     
     
     @media (max-width: 650px) {
-      .gallery { grid-template-columns: repeat(2, 1fr); }
-      .gallery .photo:last-child { grid-column: 1 / -1; width: 55%; justify-self: center; }
-      section { padding: 65px 18px; }
-      .hero-card { padding: 45px 20px; }
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .gallery .photo:last-child {
+    grid-column: 1 / -1;
+    width: 65%;
+    justify-self: center;
+  }
+
+  section {
+    padding: 60px 18px;
+  }
+
+  .hero-card {
+    padding: 40px 20px;
+  }
+
+  button {
+    max-width: 100%;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
     }
   </style>
 </head>
